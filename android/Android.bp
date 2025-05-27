@@ -31,6 +31,7 @@ bootstrap_go_package {
         "androidmk-parser",
     ],
     srcs: [
+        "append_plugin.go",
         "aconfig_providers.go",
         "all_teams.go",
         "android_info.go",
