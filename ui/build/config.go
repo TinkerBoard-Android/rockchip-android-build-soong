@@ -290,12 +290,6 @@ func defaultBazelProdMode(cfg *configImpl) bool {
 	if cfg.IsBazelMixedBuildForceDisabled() {
 		return false
 	}
-
-	// Also check OS environment directly in case cfg.Environment() doesn't reflect it
-	if os.Getenv("BUILD_BROKEN_DISABLE_BAZEL") == "true" || os.Getenv("BUILD_BROKEN_DISABLE_BAZEL") == "1" {
-		return false
-	}
-
 	// Darwin-host builds are currently untested with Bazel.
 	if runtime.GOOS == "darwin" {
 		return false
